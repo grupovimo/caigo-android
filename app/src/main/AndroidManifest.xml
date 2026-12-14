@@ -87,10 +87,13 @@
                 <uri-relative-filter-group android:allow="false"><data android:path="/app/vivo" /></uri-relative-filter-group>
             </intent-filter>
 
-            <!-- Placa Caigo Tap apoyada con la app cerrada: el chip trae la URL https://caigo.com.ar/t/…. -->
+            <!-- Placa Caigo Tap apoyada con la app cerrada: el chip trae la URL https://caigo.com.ar/t/….
+                 VIEW y BROWSABLE porque Play lee todo filtro con https como vínculo web y sin ellos lo marca roto. -->
             <intent-filter>
                 <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="caigo.com.ar" android:pathPrefix="/t/" />
             </intent-filter>
         </activity>
